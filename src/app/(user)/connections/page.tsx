@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, Suspense } from 'react';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { connectionTabs } from '@/utils/constant';
@@ -9,6 +9,14 @@ import ConnectionList from '@/components/organisms/ConnectionList';
 import PageTitle from '@/components/atoms/PageTitle';
 
 export default function ConnectionPage() {
+  return (
+    <Suspense>
+      <ConnectionContent />
+    </Suspense>
+  );
+}
+
+function ConnectionContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   
