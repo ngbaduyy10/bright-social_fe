@@ -109,7 +109,7 @@ export default function NotificationCard({
           <p className={`font-bold ${isPage ? "text-md leading-5 line-clamp-2" : "text-sm leading-4 line-clamp-3"}`}>
             {notification.actor.first_name} {notification.actor.last_name} 
             <span className="font-normal ml-1">{getNotificationMessage(notification.type)}</span> 
-            {notification.content && <span className="font-normal"> : "{notification.content}"</span>}
+            {notification.content && <span className="font-normal"> : &quot;{notification.content}&quot;</span>}
           </p>
           <p className={`text-muted-foreground mt-1 ${isPage ? "text-sm" : "text-xs"}`}>
             {getTimeAgo(notification.created_at)}

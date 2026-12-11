@@ -12,7 +12,7 @@ const ChatSocketContext = createContext<ChatSocketContextType | undefined>(undef
 
 export function ChatSocketProvider({ children }: { children: ReactNode }) {
   const { data: session } = useSession();
-  const accessToken = (session?.user as any)?.access_token || "";
+  const accessToken = session?.user?.access_token || "";
 
   const socket = useChatSocket(accessToken);
 

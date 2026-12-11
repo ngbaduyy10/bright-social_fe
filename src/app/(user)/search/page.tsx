@@ -21,7 +21,7 @@ export default async function SearchPage({ searchParams }: SearchPageProps) {
 
   return (
     <div>
-      <h1 className="mb-4 text-[28px] font-bold">Search results for "{keyword}"</h1>
+      <h1 className="mb-4 text-[28px] font-bold">Search results for &quot;{keyword}&quot;</h1>
       <SearchTabs initialData={initialData} />
     </div>
   );

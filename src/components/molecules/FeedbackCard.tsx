@@ -21,7 +21,7 @@ export default function FeedbackCard({ name, location, feedback }: FeedbackCardP
       </div>
 
       <div className="h-[117px] text-lg leading-relaxed mb-6 line-clamp-4">
-        "{feedback}"
+        &quot;{feedback}&quot;
       </div>
 
       <div className="flex items-center">

@@ -29,6 +29,7 @@ const STORY_DURATION = 10000;
 
 export default function StoryModal({ userStory, open, onOpenChange }: StoryModalProps) {
   const { stories, user } = userStory;
+  const storyCount = stories?.length ?? 0;
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
   const [progress, setProgress] = useState(0);
@@ -36,10 +37,6 @@ export default function StoryModal({ userStory, open, onOpenChange }: StoryModal
   const [canScrollNext, setCanScrollNext] = useState(false);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
   const startTimeRef = useRef<number>(Date.now());
-
-  if (!stories || stories.length === 0) {
-    return null;
-  }
 
   useEffect(() => {
     if (!api) {
@@ -66,7 +63,7 @@ export default function StoryModal({ userStory, open, onOpenChange }: StoryModal
   }, [api]);
 
   useEffect(() => {
-    if (!open) {
+    if (!open || storyCount === 0) {
       if (intervalRef.current) {
         clearInterval(intervalRef.current);
         intervalRef.current = null;
@@ -80,7 +77,7 @@ export default function StoryModal({ userStory, open, onOpenChange }: StoryModal
       setProgress(newProgress);
 
       if (newProgress >= 100) {
-        if (api && current < stories.length - 1) {
+        if (api && current < storyCount - 1) {
           api.scrollNext();
         } else {
           onOpenChange(false);
@@ -96,7 +93,7 @@ export default function StoryModal({ userStory, open, onOpenChange }: StoryModal
         intervalRef.current = null;
       }
     };
-  }, [open, current, api, stories.length, onOpenChange]);
+  }, [open, current, api, storyCount, onOpenChange]);
 
   useEffect(() => {
     if (open) {
@@ -118,6 +115,10 @@ export default function StoryModal({ userStory, open, onOpenChange }: StoryModal
       }
     }
   }, [open]);
+
+  if (!stories || stories.length === 0) {
+    return null;
+  }
 
   const currentStory = stories[current] || stories[0];
 

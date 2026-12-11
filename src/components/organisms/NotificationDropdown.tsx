@@ -187,11 +187,13 @@ export default function NotificationDropdown() {
 
     mutate(
       (key) => typeof key === "string" && key.startsWith("/api/notification"),
-      async (currentData: any) => {
+      async (
+        currentData: ApiResponse<Notification[]> | ApiResponse<Notification[]>[] | undefined
+      ) => {
         if (!currentData) return currentData;
         
         if (Array.isArray(currentData)) {
-          return currentData.map((page: any) => {
+          return currentData.map((page) => {
             if (page?.data && Array.isArray(page.data)) {
               return {
                 ...page,

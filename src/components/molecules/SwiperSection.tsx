@@ -1,18 +1,18 @@
 "use client";
 
 import { Pagination, Navigation, Autoplay } from "swiper/modules";
-import { Swiper, SwiperSlide } from "swiper/react";
+import { Swiper, SwiperSlide, type SwiperRef } from "swiper/react";
 import React, { useState, useRef, useEffect } from "react";
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 import { ArrowRight, ArrowLeft } from "lucide-react";
 
-interface SwiperSectionProps {
+interface SwiperSectionProps<T> {
   className?: string;
   classNameItem?: string;
-  data: any[];
-  renderItem: (item: any) => React.ReactNode;
+  data: T[];
+  renderItem: (item: T) => React.ReactNode;
   loop?: boolean;
   autoplay?: boolean;
   navigation?: boolean;
@@ -26,7 +26,7 @@ interface SwiperSectionProps {
   showCustomPagination?: boolean;
 }
 
-function CustomNavigation({ swiperRef }: { swiperRef: any }) {
+function CustomNavigation({ swiperRef }: { swiperRef: React.RefObject<SwiperRef | null> }) {
   const handlePrev = () => {
     if (swiperRef.current && swiperRef.current.swiper) {
       swiperRef.current.swiper.slidePrev();
@@ -57,21 +57,23 @@ function CustomNavigation({ swiperRef }: { swiperRef: any }) {
   );
 }
 
-function CustomPagination({ swiperRef, totalSlides, loop }: { swiperRef: any; totalSlides: number; loop?: boolean }) {
+function CustomPagination({ swiperRef, totalSlides, loop }: { swiperRef: React.RefObject<SwiperRef | null>; totalSlides: number; loop?: boolean }) {
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
-    if (swiperRef.current && swiperRef.current.swiper) {
+    const swiper = swiperRef.current?.swiper;
+    if (swiper) {
       const handleSlideChange = () => {
-        const currentIndex = loop ? swiperRef.current.swiper.realIndex : swiperRef.current.swiper.activeIndex;
+        const currentIndex = loop ? swiper.realIndex : swiper.activeIndex;
         setActiveIndex(currentIndex);
       };
       
-      swiperRef.current.swiper.on('slideChange', handleSlideChange);
+      swiper.on('slideChange', handleSlideChange);
       
       return () => {
-        if (swiperRef.current && swiperRef.current.swiper) {
-          swiperRef.current.swiper.off('slideChange', handleSlideChange);
+        // the instance may already be destroyed when this cleanup runs
+        if (!swiper.destroyed) {
+          swiper.off('slideChange', handleSlideChange);
         }
       };
     }
@@ -93,7 +95,7 @@ function CustomPagination({ swiperRef, totalSlides, loop }: { swiperRef: any; to
   );
 }
 
-export default function SwiperSection({
+export default function SwiperSection<T>({
   className,
   classNameItem,
   data,
@@ -109,8 +111,8 @@ export default function SwiperSection({
   grid,
   showCustomNavigation,
   showCustomPagination,
-}: SwiperSectionProps) {
-  const swiperRef = useRef<any>(null);
+}: SwiperSectionProps<T>) {
+  const swiperRef = useRef<SwiperRef>(null);
   const [currentSlidesPerView, setCurrentSlidesPerView] = useState(slidesPerView || 1);
 
   useEffect(() => {
